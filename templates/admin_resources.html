@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin - Resources</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 30px auto; }
+    table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    input { padding: 6px; margin-right: 6px; }
+    button { padding: 6px 12px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Admin: Manage Resources</h1>
+
+  <form method="POST" action="/admin/resources/add">
+    <input name="name" placeholder="Name (e.g. Smart Classroom 204)" required>
+    <input name="type" placeholder="Type (e.g. Smart Classroom)" required>
+    <input name="location" placeholder="Location">
+    <button type="submit">Add resource</button>
+  </form>
+
+  <table>
+    <tr><th>ID</th><th>Name</th><th>Type</th><th>Location</th><th>Action</th></tr>
+    {% for r in resources %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td>{{ r.name }}</td>
+      <td>{{ r.type }}</td>
+      <td>{{ r.location }}</td>
+      <td>
+        <form method="POST" action="/admin/resources/{{ r.id }}/delete">
+          <button type="submit">Remove</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
